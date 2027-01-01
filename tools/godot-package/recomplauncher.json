@@ -1,0 +1,118 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Brandish 3",
+  "repo": "freeze-man-1/Brandish-3-PC-Port",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your copy of Brandish 3: a .zip with your disks or CD, the CD (.chd, .cue with its .bin, or .iso), or the user or master disk (.d88)",
+      "help": "PC-98 disks or the CD version, Brandish 3 Renewal. With a .d88, disks 1 to 7 are asked for, too.",
+      "formats": [
+        { "type": "file", "extensions": ["zip"], "requires": ["clean"] },
+        { "type": "file", "extensions": ["cue", "chd", "iso"] },
+        { "type": "file", "extensions": ["d88"], "requires": ["disc1", "disc2", "disc3", "disc4", "disc5", "disc6", "disc7", "clean"] }
+      ]
+    },
+    { "id": "disc1", "label": "Disk 1 (.d88)", "role": "disc", "formats": [{ "type": "file", "extensions": ["d88"] }] },
+    { "id": "disc2", "label": "Disk 2 (.d88)", "role": "disc", "formats": [{ "type": "file", "extensions": ["d88"] }] },
+    { "id": "disc3", "label": "Disk 3 (.d88)", "role": "disc", "formats": [{ "type": "file", "extensions": ["d88"] }] },
+    { "id": "disc4", "label": "Disk 4 (.d88)", "role": "disc", "formats": [{ "type": "file", "extensions": ["d88"] }] },
+    { "id": "disc5", "label": "Disk 5 (.d88)", "role": "disc", "formats": [{ "type": "file", "extensions": ["d88"] }] },
+    { "id": "disc6", "label": "Disk 6 (.d88)", "role": "disc", "formats": [{ "type": "file", "extensions": ["d88"] }] },
+    { "id": "disc7", "label": "Disk 7 (.d88)", "role": "disc", "formats": [{ "type": "file", "extensions": ["d88"] }] },
+    {
+      "id": "clean",
+      "label": "The master disk, or an untouched user disk (.d88)",
+      "help": "Only if your user disk has been played on: new games begin from a clean one.",
+      "role": "disc",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["d88"] }]
+    },
+    {
+      "id": "texts",
+      "label": "The English translation (.zip or .bps)",
+      "help": "The free fan translation by CODEC BABEL, version 1.0.2-beta: romhacking.net, translation 7949. Without it the game is in Japanese.",
+      "role": "other",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["zip", "bps", "tsv"] }]
+    }
+  ],
+  "prepare": {
+    "program": ["Brandish3.exe", "Brandish3-x86_64.AppImage"],
+    "args": [
+      "--headless", "--log-file", "{data}/Brandish3Godot/logs/setup.log", "--", "--prepare",
+      "--game={input:game}",
+      "--disc1={input:disc1}", "--disc2={input:disc2}", "--disc3={input:disc3}", "--disc4={input:disc4}",
+      "--disc5={input:disc5}", "--disc6={input:disc6}", "--disc7={input:disc7}",
+      "--clean={input:clean}", "--texts={input:texts}"
+    ],
+    "label": "The game's files from your copy",
+    "done": ["{data}/Brandish3Godot/work/game/prepared.txt"],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": ["Brandish3.exe", "Brandish3-x86_64.AppImage"],
+    "opens": "game"
+  },
+  "saves": [
+    "{data}/Brandish3Godot/work/saves",
+    "{data}/Brandish3Godot/work/settings.ini",
+    "{data}/Brandish3Godot/work/mapnotes.txt",
+    "{data}/Brandish3Godot/work/locked.txt",
+    "{data}/Brandish3Godot/work/quickslots.txt"
+  ],
+  "config": [
+    { "id": "main", "format": "ini", "file": [{ "path": "{data}/Brandish3Godot/work/settings.ini" }] }
+  ],
+  "settings": [
+    { "id": "fullscreen", "label": "Full Screen", "group": "Display", "help": "F11 changes it in the game, too.",
+      "choices": [{ "label": "Off", "set": { "fullscreen": "0" } }, { "label": "On", "set": { "fullscreen": "1" } }], "defaults": { "fullscreen": "0" } },
+    { "id": "wide", "label": "Wide View", "group": "Display", "help": "The dungeon fills the whole picture while you walk.",
+      "choices": [{ "label": "Off", "set": { "wide": "0" } }, { "label": "On", "set": { "wide": "1" } }], "defaults": { "wide": "0" } },
+    { "id": "picture", "label": "Smooth Picture", "group": "Display", "help": "How the dungeon is drawn. Off shows the original's dots.",
+      "choices": [{ "label": "Off", "set": { "picture": "0" } }, { "label": "Smooth", "set": { "picture": "1" } }, { "label": "Painted", "set": { "picture": "2" } }], "defaults": { "picture": "0" } },
+    { "id": "fill", "label": "Sharp Scaling", "group": "Display", "help": "Fills a window of any size with crisp, even dots.",
+      "choices": [{ "label": "Off", "set": { "fill": "0" } }, { "label": "On", "set": { "fill": "1" } }], "defaults": { "fill": "0" } },
+    { "id": "scanlines", "label": "Scanlines", "group": "Display", "help": "Fine dark lines, as on an old screen.",
+      "choices": [{ "label": "Off", "set": { "scanlines": "0" } }, { "label": "Soft", "set": { "scanlines": "1" } }, { "label": "Strong", "set": { "scanlines": "2" } }], "defaults": { "scanlines": "0" } },
+    { "id": "lamp", "label": "Lamp Light", "group": "Display", "help": "The hero carries a light. What is far away is darker.",
+      "choices": [{ "label": "Off", "set": { "lamp": "0" } }, { "label": "On", "set": { "lamp": "1" } }], "defaults": { "lamp": "0" } },
+    { "id": "shadows", "label": "Soft Shadows", "group": "Display", "help": "Creatures and walls throw shadows.",
+      "choices": [{ "label": "Off", "set": { "shadows": "0" } }, { "label": "On", "set": { "shadows": "1" } }], "defaults": { "shadows": "0" } },
+    { "id": "weather", "label": "Better Weather", "group": "Display", "help": "New rain, snow and mist where the original has them.",
+      "choices": [{ "label": "Off", "set": { "weather": "0" } }, { "label": "On", "set": { "weather": "1" } }], "defaults": { "weather": "0" } },
+    { "id": "gliding", "label": "Movement", "group": "Display", "help": "Everything glides from square to square, or moves in the original's steps.",
+      "choices": [{ "label": "Gliding", "set": { "gliding": "1" } }, { "label": "Original", "set": { "gliding": "0" } }], "defaults": { "gliding": "1" } },
+    { "id": "turning", "label": "Turning", "group": "Display", "help": "A short swing, or at once as in the original.",
+      "choices": [{ "label": "Quick swing", "set": { "turning": "1" } }, { "label": "At once", "set": { "turning": "0" } }], "defaults": { "turning": "1" } },
+    { "id": "compass", "label": "Small Map", "group": "Display", "help": "Turns with the hero, keeps north above, or the original's square map.",
+      "choices": [{ "label": "Turns", "set": { "compass": "2" } }, { "label": "North up", "set": { "compass": "1" } }, { "label": "Square", "set": { "compass": "0" } }], "defaults": { "compass": "2" } },
+    { "id": "english", "label": "Language", "group": "Language and Sound", "help": "English needs the translation: see Setup.",
+      "choices": [{ "label": "English", "set": { "english": "1" } }, { "label": "Japanese", "set": { "english": "0" } }], "defaults": { "english": "1" } },
+    { "id": "volume", "label": "Volume", "group": "Language and Sound",
+      "slider": { "key": "volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" }, "defaults": { "volume": "80" } },
+    { "id": "music_volume", "label": "Music", "group": "Language and Sound",
+      "slider": { "key": "music_volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" }, "defaults": { "music_volume": "100" } },
+    { "id": "effects_volume", "label": "Effects", "group": "Language and Sound",
+      "slider": { "key": "effects_volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" }, "defaults": { "effects_volume": "100" } },
+    { "id": "autosave", "label": "Autosave", "group": "Game", "help": "Keeps the last three. Often also saves every five minutes.",
+      "choices": [{ "label": "On each floor", "set": { "autosave": "1" } }, { "label": "Often", "set": { "autosave": "2" } }, { "label": "Off", "set": { "autosave": "0" } }], "defaults": { "autosave": "1" } },
+    { "id": "damage_taken", "label": "Damage You Take", "group": "Game", "help": "In percent of the original.",
+      "slider": { "key": "damage_taken", "min": 50, "max": 200, "step": 10, "format": "%.0f" }, "defaults": { "damage_taken": "100" } },
+    { "id": "damage_dealt", "label": "Damage You Deal", "group": "Game", "help": "In percent of the original.",
+      "slider": { "key": "damage_dealt", "min": 50, "max": 200, "step": 10, "format": "%.0f" }, "defaults": { "damage_dealt": "100" } },
+    { "id": "experience", "label": "Experience", "group": "Game", "help": "How fast you gain levels.",
+      "choices": [{ "label": "Original", "set": { "experience": "100" } }, { "label": "Twice", "set": { "experience": "200" } }, { "label": "Four times", "set": { "experience": "400" } }], "defaults": { "experience": "100" } }
+  ],
+  "folders": {
+    "game": [{ "path": "{data}/Brandish3Godot/work/game" }],
+    "saves": [{ "path": "{data}/Brandish3Godot/work/saves" }],
+    "mods": [{ "path": "{data}/Brandish3Godot/mods" }],
+    "logs": [{ "path": "{data}/Brandish3Godot/logs" }]
+  },
+  "actions": [
+    { "id": "mods", "label": "Open Mods Folder", "open": "mods" },
+    { "id": "saves", "label": "Open Saves Folder", "open": "saves" }
+  ]
+}

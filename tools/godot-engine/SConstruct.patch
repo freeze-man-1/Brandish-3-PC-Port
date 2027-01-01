@@ -1,0 +1,11 @@
+--- a/SConstruct
++++ b/SConstruct
+@@ -755,7 +755,7 @@
+             f'Detected GCC version {cc_version_major} while Godot requires GCC 11 or newer. Use a newer GCC version, or Clang 9 or newer by passing "use_llvm=yes" to the SCons command line.'
+         )
+         Exit(255)
+-    if cc_version_metadata1 == "win32":
++    if cc_version_metadata1 == "win32" and cc_version_major < 13:  # ours: from GCC 13 on its threads are complete
+         print_error(
+             'Detected mingw version is not using posix threads. Only posix version of mingw is supported. Use "update-alternatives --config x86_64-w64-mingw32-g++" to switch to posix threads.'
+         )

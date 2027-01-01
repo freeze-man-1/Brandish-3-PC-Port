@@ -1,0 +1,2 @@
+The font (font.bin, font.bmp) is made from the Shinonome bitmap fonts 0.9.11 (shnm8x16r, shnmk16) by Yasuyuki Furukawa and the
+/efont/ project, which are in the public domain: free to change, convert, embed and pass on, without any warranty.

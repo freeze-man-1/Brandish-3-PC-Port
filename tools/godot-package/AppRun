@@ -1,0 +1,4 @@
+#!/bin/sh
+# starts the game from an AppImage, or from the folder that one was unpacked to
+here=$(dirname "$(readlink -f "$0")")
+exec "$here/usr/bin/Brandish3" "$@"
